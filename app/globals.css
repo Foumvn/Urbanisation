@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fafbfc;
+  --foreground: #1a1f2e;
+  --card: #ffffff;
+  --card-foreground: #1a1f2e;
+  --primary: #0066ff;
+  --primary-foreground: #ffffff;
+  --secondary: #7c3aed;
+  --secondary-foreground: #ffffff;
+  --accent: #f0f4ff;
+  --accent-foreground: #1a1f2e;
+  --muted: #d4d8e1;
+  --muted-foreground: #6b7280;
+  --destructive: #dc2626;
+  --destructive-foreground: #fecaca;
+  --border: #e5e7eb;
+  --input: #f3f4f6;
+  --ring: #0066ff;
+  --chart-1: #0066ff;
+  --chart-2: #7c3aed;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0f1219;
+  --foreground: #f8fafc;
+  --card: #1a1f2e;
+  --card-foreground: #f8fafc;
+  --primary: #3b82f6;
+  --primary-foreground: #0f1219;
+  --secondary: #a78bfa;
+  --secondary-foreground: #0f1219;
+  --accent: #1e2a4d;
+  --accent-foreground: #ede9fe;
+  --muted: #334155;
+  --muted-foreground: #cbd5e1;
+  --destructive: #f87171;
+  --destructive-foreground: #7f1d1d;
+  --border: #2d3748;
+  --input: #1e2a4d;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #a78bfa;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply backdrop-blur-sm bg-white/80 dark:bg-slate-900/70;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white font-medium py-3 px-6 rounded-lg hover:shadow-md transition-all duration-300 ease-out hover:scale-[1.02];
+  }
+
+  .btn-secondary {
+    @apply bg-card border border-border text-foreground font-medium py-3 px-6 rounded-lg hover:bg-accent transition-all duration-300 ease-out;
+  }
+
+  .card-minimal {
+    @apply bg-card border border-border/50 rounded-xl shadow-sm hover:shadow-md transition-all duration-300;
+  }
+}
